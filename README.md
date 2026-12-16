@@ -2,6 +2,14 @@
 
 Campus Games 地图，接口 v1。编辑 `src/maps/zgca/`，入口为 `map.json`。
 
+## 致谢与来源
+
+本地图基于 [liwenyu2002](https://github.com/liwenyu2002) 创作的[《北京中关村学院 · 大牛房校园漫游》](https://github.com/liwenyu2002/zgca-campus-3d)制作。感谢作者授权 Campus Games 使用并公开发布校园实时模型及配图。
+
+Campus Games 团队在原作基础上适配了游戏的渲染和步行系统，并补建了 C2 学生公寓的室内空间、门和交互式电梯。
+
+[体验原作](https://liwenyu2002.github.io/zgca-campus-3d/) · [原作源码](https://github.com/liwenyu2002/zgca-campus-3d) · [引用版本与素材署名](src/maps/zgca/CREDITS.md)
+
 ## v1.1.0 · C2 学生公寓
 
 本版共 17 个地标。可从[C2 正门](https://campusgames.github.io/campus-games/#zgca/c2)、[一层大厅](https://campusgames.github.io/campus-games/#zgca/c2-hall)、[三层走廊](https://campusgames.github.io/campus-games/#zgca/c2-third)、[三层公共区](https://campusgames.github.io/campus-games/#zgca/c2-lounge)或[三层电梯厅](https://campusgames.github.io/campus-games/#zgca/c2-lift)进入。走近交互位置，按 F 或点击操作提示开门、呼叫电梯。在轿厢内选择楼层。
