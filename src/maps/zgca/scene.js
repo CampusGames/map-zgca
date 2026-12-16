@@ -1,3 +1,4 @@
+import { install } from './model/interior.js'
 import { bindCampus } from './campus.js'
 import * as light from './model/src/light.js'
 import * as geometry from './model/src/geometry.js'
@@ -10,7 +11,7 @@ import * as grandStair from './model/src/grandStair.js'
 import * as walking from './model/src/walking.js'
 import * as viewerGeometry from './model/src/viewerGeometry.js'
 
-export const createScene = bindCampus({
+const createCampus = bindCampus({
   light,
   geometry,
   site,
@@ -22,3 +23,9 @@ export const createScene = bindCampus({
   walking,
   viewerGeometry,
 })
+
+export async function createScene(map, progress) {
+  const terrain = await createCampus(map, progress)
+  install(terrain)
+  return terrain
+}

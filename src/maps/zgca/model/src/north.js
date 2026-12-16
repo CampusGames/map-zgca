@@ -1,3 +1,4 @@
+import {entryOffset} from '../c2/layout.js'
 import {avenues} from './streetGrid.js'
 import {northVoid,lowerNorth} from './lowerNorth.js'
 import {at,section,box,plane,pole,span,face,beam,slab,poly,block,label,text,tint,PI,footprints} from './geometry.js'
@@ -6,7 +7,7 @@ import {bed,hedge,shrub,tree,shade,lamp,bench} from './garden.js'
 // Approximate roof outlines in site metres. Each exterior runs clockwise in x,z.
 // The opening between the wings of C2 narrows to a short passage.
 const east=[[211.7,-129.8],[256.7,-123.1],[252.1,-96.3],[242.1,-97.6],[243.6,-107.6],[227.8,-109.6],[224.3,-90.6],[248.6,-70.2],[212,-25.2],[176.7,-52.7],[193.8,-73.9],[202,-67.2],[195.2,-58.7],[207.3,-48.9],[222.6,-68],[205,-82]]
-const west=[[130.8,-142.3],[189,-133.4],[182.4,-90.3],[143.8,-97.5],[152.7,-103.8],[166.6,-102.2],[167.9,-119.3],[145,-122.7],[141,-98.5],[97.6,-81.1],[80.9,-124.1],[106,-133.1],[109.5,-123.4],[100.6,-119.5],[106.8,-104.1],[125.4,-111.6]]
+const west=[[130.8,-142.3],[189,-133.4],[182.4,-90.3],[152.9,-95.5],[154.3,-104.0],[166.6,-102.2],[167.9,-119.3],[145,-122.7],[141,-98.5],[97.6,-81.1],[80.9,-124.1],[106,-133.1],[109.5,-123.4],[100.6,-119.5],[106.8,-104.1],[125.4,-111.6]]
 const south=[[142.4,-72.4],[160.9,-28.8],[144.9,-9],[162.6,6.4],[172.9,-6.1],[163.9,-13.8],[170.7,-21.8],[192.3,-3.6],[163.6,32.5],[116.3,-7.4],[135.8,-31.5],[128.9,-48.2],[115.8,-43],[119.8,-33.4],[110.4,-29.7],[100.8,-56.8]]
 
 const wall='ebe8e2', sill='c1bbb1', joint='bab6b0', frame='313d44', brass='8b5e46'
@@ -164,11 +165,39 @@ function arcade(w,n,id,entry){
   box(0,4.468,.084,w,.105,.51,'8e654d')
  }else if(!entry)plane(0,.67,.082,w,.021,'908a85')
 }
+// First-floor curtain wall. Door centre estimated along the western face from the NW corner.
+function c2Entrance(w){
+ const middle=entryOffset-w/2
+ block(0,-.25,w,.57,top,3.55,false)
+ for(const [lo,hi] of [[-w/2,middle-1.32],[middle+1.32,w/2]]){
+  const centre=(lo+hi)/2,d=hi-lo
+  block(centre,-.25,d,.5,3.55,0,false)
+  box(centre,0,-.16,d,3.54,.095,'324452','glass')
+  box(centre,.015,-.04,d,.16,.234,'847468')
+  const n=Math.ceil(d/1.55)
+  for(let i=0;i<=n;i++)box(lo+i*d/n,.05,-.01,i%4?.075:.22,3.54,.2,'615c58')
+  box(centre,2.76,-.05,d,.06,.18,'514e4b')
+ }
+ box(0,3.51,-.06,w,1.09,.38,'585655')
+ at(middle,0,0,()=>{
+  box(0,2.7,0,2.75,.84,.18,'35404a')
+  box(0,2.7,.12,2.87,.104,.34,'252931')
+  box(0,3.49,.32,5.4,.19,.85,'514b44')
+  box(0,3.48,.74,5.44,.033,.04,'f8e5be','lit')
+  for(const s of [-1,1]){
+   box(s*1.355,.03,.04,.132,2.7,.28,'4b4846')
+  }
+  label(0,2.838,.102,2.6,.55,(c,W,H)=>text(c,'C2   学生公寓',W/2,H/2,96,'#f7f6f0'),650,140)
+  slab(0,.058,.56,2.63,1.5,'666563')
+ })
+}
 function elevation(w,id,entry,badge,plant,returnWall,side){
  const n=Math.max(3,Math.round((w-.6)/2.73)),pitch=(w-.6)/n
  const feature=courtBays[id]?.[side]
- block(0,-.25,w,.57,top,0,false)
- if(feature||id==='C2'&&side===8)arcade(w,n,id,entry)
+ const front=id==='C2'&&side===15
+ if(front)c2Entrance(w)
+ else block(0,-.25,w,.57,top,0,false)
+ if(front){}else if(feature||id==='C2'&&side===8)arcade(w,n,id,entry)
  else{
   plane(0,-.08,-.22,w,lobby+.09,'18242c')
   plane(0,.11,-.143,w,3.64,'344a56','glass')
@@ -227,60 +256,6 @@ function elevation(w,id,entry,badge,plant,returnWall,side){
  if(id==='C3'?returnWall:badge)sign((id==='C1'?1:-1)*(w/2-2.1),id)
  if(plant)roofPlant(w)
 }
-function escapeStair(){
- at(-8.62,.12,0,()=>{
-  const w=5.62,d=3.28
-  block(0,d/2,w+.43,d,top,0,false)
-  box(0,0,.2,w,top,.27,'484748')
-  for(const s of [-1,1]){
-   box(s*2.88,0,d/2,.29,top,d+.18,'b1a9a0')
-   box(s*2.88,0,d+.108,.29,top,.09,'ac7763')
-   for(let j=0;j<6;j++)box(s*3.029,lobby-.04+storey*j,d/2,.021,.046,d+.18,'8a857e')
-   box(s*3.041,.031,d-.075,.039,top-.02,.27,'88604e')
-  }
-  box(0,top-.37,d/2,w+.12,.38,d+.24,'c6c1bd')
-  // The lobby and the five residential floors require five storey rises.
-  // Stop on level six, with a proper landing beneath the roof.
-  box(-2.16,lobby+4*storey-.192,1.8,1.33,.191,2.81,'adaba4')
-  for(let k=0;k<5;k++){
-   const a=k===0?0:lobby+(k-1)*storey,dy=(k===0?lobby:storey)/2
-   box(-2.16,a-.192,1.8,1.33,.191,2.81,'adaba4')
-   box(2.16,a+dy-.192,1.8,1.33,.191,2.81,'aaa7a0')
-   for(const s of [1,-1]){
-    const z=s===1?1.03:2.49,y=s===1?a:a+dy
-    for(let j=0;j<11;j++)box(s*((j+.5)*3.07/11-1.535),y+dy*(j+1)/11-.204,z,.281,.213,1.3,'d0ccc5')
-    face([[-1.535*s,y-.169,z+.65],[1.535*s,y+dy-.169,z+.65],[1.535*s,y+dy-.169,z-.65],[-1.535*s,y-.169,z-.65]],'a7a3a2')
-    for(const t of [-1,1]){
-     const edge=z+.63*t
-     beam([-1.535*s,y-.23,edge],[1.535*s,y+dy-.23,edge],.118,'bcb8b1')
-     for(let k=0;k<5;k++)beam([-1.535*s,y+.19+k*.197,edge],[1.535*s,y+dy+.19+k*.197,edge],k===4?.035:.016,'86847e')
-     for(let j=0;j<=3;j++)box(s*(j*3.07/3-1.535),y+dy*j/3,edge,.036,.98,.037,'71716f')
-    }
-   }
-  }
-  for(let k=-9;k<=9;k++)box(k*.285,.055,d,.056,top-.29,.157,'a39e95')
-  box(3.83,0,d/2,1.8,top,d+.18,'c4c0bc')
-  block(3.83,d/2,1.8,d+.18,top,0,false)
-  box(3.28,0,d+.098,.36,top,.137,'a66f56')
-  for(let k=0;k<6;k++)plane(3.83,lobby-.12+storey*k,d+.094,1.79,.026,'948f88')
-  // Bronze lettering on the stone pier at the stair landing.
-  at(4.075,d+.098,0,()=>{
-   label(0,1.86,.009,1.32,1.02,(c,w,h)=>{
-    for(const dx of [5,0]){
-     const gold=dx?'#483626':'#bf9666'
-     text(c,'YL',w*.5+dx,65+dx,115,gold,'Arial',800)
-     for(let i=0;i<2;i++){
-      const y=122+12*i+dx
-      c.beginPath();c.moveTo(139+dx,y);c.bezierCurveTo(201+dx,y+13,206+dx,y-22,267+dx,y)
-      c.strokeStyle=gold;c.lineWidth=7;c.stroke()
-     }
-     text(c,'悦力游泳健身',w*.5+dx,190+dx,63,gold)
-     text(c,'Yueli Fitness',w*.5+dx,239+dx,36,gold)
-    }
-   },408,292)
-  })
- })
-}
 function complex(pts,id,doors,badge,plants){
  section(id+' · Apartments')
  footprints.push(pts)
@@ -299,7 +274,7 @@ function complex(pts,id,doors,badge,plants){
    box(0,top-.32,-.24,w,.215,.133,'bdb9af')
    for(const z of [-.54,-1.26])slab(0,top-.298,z,w-.095,.033,'adaa9f')
    for(let x=1.45-w/2;x<w/2-1;x+=2.72)slab(x,top-.297,-.893,.028,.72,'aaa89f')
-   if(id==='C2'&&i===2)escapeStair()
+
   })
  })
 }
