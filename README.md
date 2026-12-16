@@ -10,7 +10,7 @@ Campus Games 团队在原作基础上适配了游戏的渲染和步行系统，�
 
 [体验原作](https://liwenyu2002.github.io/zgca-campus-3d/) · [原作源码](https://github.com/liwenyu2002/zgca-campus-3d) · [引用版本与素材署名](src/maps/zgca/CREDITS.md)
 
-## v1.2.0 · 晴日漫游
+## v1.2.1 · 晴日漫游
 
 现有 32 个地标。入口、连桥、报告厅、下沉庭院等地点会按场景切换步行视角。打开校园后可直接选择地标，也可在启动网址末尾加 `#zgca/gate`、`#zgca/d5hall`、`#zgca/d3hall` 或 `#zgca/tea`。各视点均可继续移动。原作的固定光追全景请前往上方的原作链接查看。
 

@@ -2,7 +2,7 @@
   "name": "campus-map-zgca",
   "private": true,
   "type": "module",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "campusGames": {
     "kind": "map",
     "id": "zgca",
