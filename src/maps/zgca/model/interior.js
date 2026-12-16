@@ -113,8 +113,13 @@ export function install(terrain) {
     lifts.show(camera.position)
     update(time, camera)
   }
-  terrain.hidePin = (item, pose) =>
-    item.id?.startsWith('c2-') || (item.id === 'c2' && pose.mode === 'walk')
+  terrain.hidePin = (item, pose, active) => {
+    if (item.id?.startsWith('c2-') || (item.id === 'c2' && pose.mode === 'walk')) return true
+    // Leave framed views clear. The minimap and landmark list stay available.
+    if (pose.mode !== 'walk' || !active?.walk) return false
+    const [x, z, , y = 0] = active.walk
+    return Math.hypot(pose.x - x, pose.z - z, pose.y - 1.68 - y) < 10
+  }
   terrain.indoors = inC2
   terrain.walkIn = (place) => place.id === 'c2' || place.id?.startsWith('c2-')
 }

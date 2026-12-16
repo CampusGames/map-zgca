@@ -1,3 +1,6 @@
+import { createRenderPass } from './daylight.js'
+import { placeFov } from './landmarks.js'
+
 export function bindCampus({
   light: { renderer, scene, materials, light, region, surfacesReady },
   geometry: { model, finish },
@@ -20,11 +23,19 @@ export function bindCampus({
     await progress('正在处理材质和植被')
     finish()
     bakeCourts(model)
-    prepareViewer(model, renderer.getContext())
+    const animations = prepareViewer(model, renderer.getContext())
+    let previous,
+      animate = false
     await progress('正在计算光照和玻璃反射')
-    light(0, 1)
+    light(0, 0)
     return {
       scene,
+      nativeLighting: true,
+      createRenderPass,
+      placeFov,
+      get animated() {
+        return animate
+      },
       far: 3200,
       height: (x, z) => ground(x, z, 0),
       walk(x, z, previous = 0) {
@@ -33,8 +44,15 @@ export function bindCampus({
         return hit(x, z, h + 1.69) ? null : h
       },
       update(time, camera) {
-        wind(time)
-        escalator(time)
+        const idle = previous?.equals(camera.matrixWorld) ?? false
+        const { cloth, treads } = animations(camera, false, false, idle)
+        const { x, y, z } = camera.position
+        const flags = cloth && x ** 2 + (y - 12) ** 2 + (z - 2) ** 2 < 4900
+        if (flags) wind(time)
+        if (treads) escalator(time)
+        animate = flags || treads
+        previous ??= camera.matrixWorld.clone()
+        previous.copy(camera.matrixWorld)
         region(camera)
       },
     }

@@ -9,3 +9,7 @@
 ## C2 学生公寓
 
 Campus Games contributors 根据项目提供的参考资料，以代码补建外立面、室内空间、门和电梯。楼层分区、尺度、房间布局与设施位置含估算和示意，不能作为实际楼宇图纸或导航依据。5 张新增地标缩略图均由游戏场景渲染。参考照片、视频和图纸未随作品发布。
+
+## v1.2.0 实时画面
+
+本版沿用上游实时三维模型，恢复晴日盛夏的场景光照、反射、天空及雾效。屏幕空间接触阴影、细线平滑与色彩响应改编自 liwenyu2002 的 [post.js](https://github.com/liwenyu2002/zgca-campus-3d/blob/9ef998432e31c551c5e43614bd0ea165424a1add/src/post.js) 和 [film.js](https://github.com/liwenyu2002/zgca-campus-3d/blob/9ef998432e31c551c5e43614bd0ea165424a1add/src/film.js)，适配不同玩法的相机及渲染资源释放。地标的视点、视场角及朝向参考上游 [main.js](https://github.com/liwenyu2002/zgca-campus-3d/blob/9ef998432e31c551c5e43614bd0ea165424a1add/src/main.js) 和 [places.js](https://github.com/liwenyu2002/zgca-campus-3d/blob/9ef998432e31c551c5e43614bd0ea165424a1add/src/places.js)，落脚高度通过本项目地面查询复核。配图由实时场景渲染。室内陈设与楼层位置有推测成分，详见上游说明。

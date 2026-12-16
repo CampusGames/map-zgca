@@ -20,7 +20,7 @@ sun.target.position.set(0,0,-39);scene.add(amb,sun,sun.target)
 sun.castShadow=true
 Object.assign(sun.shadow.camera,{left:-130,right:130,top:130,bottom:-130,near:10,far:590})
 sun.shadow.camera.updateProjectionMatrix()
-const detailSize=Math.min((renderer?.capabilities.maxTextureSize ?? 0),small?1536:3072)
+const detailSize=Math.min((renderer?.capabilities.maxTextureSize ?? 0),small?2048:4096)
 // Three initializes this state at first draw, after LightShadow has copied
 // the projection matrix for the first cascade. Set it before that copy.
 if(reversed)sun.shadow.camera._reversedDepth=true
