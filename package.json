@@ -1,0 +1,20 @@
+{
+  "name": "campus-map-zgca",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "campusGames": {
+    "kind": "map",
+    "id": "zgca",
+    "apiVersion": 1
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node creator.mjs dev",
+    "build": "node creator.mjs build",
+    "test": "node creator.mjs test",
+    "rename:work": "node creator.mjs rename"
+  }
+}
